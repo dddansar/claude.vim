@@ -333,12 +333,12 @@
 " (or AWS Bedrock) and wires up callbacks for the streaming response.
 "
 " Parameters:
-"   messages        – List of {role, content} dicts representing the
+"   messages        - List of {role, content} dicts representing the
 "                     conversation history in Anthropic API format.
-"   system_prompt   – String inserted as the system turn.
-"   tools           – List of tool-definition dicts (may be empty).
-"   stream_callback – Funcref(delta) called repeatedly as text arrives.
-"   final_callback  – Funcref() called once when the stream is complete.
+"   system_prompt   - String inserted as the system turn.
+"   tools           - List of tool-definition dicts (may be empty).
+"   stream_callback - Funcref(delta) called repeatedly as text arrives.
+"   final_callback  - Funcref() called once when the stream is complete.
 "
 " Behaviour differs by backend:
 "   Bedrock: builds a command that invokes claude_bedrock_helper.py with
@@ -499,23 +499,23 @@
 " ============================================================================
 " Defines the tools that Claude is allowed to call during a chat session.
 " Each entry is a dict matching the Anthropic tool-definition schema:
-"   name           – identifier Claude uses when it wants to call the tool
-"   description    – natural-language description shown to the model
-"   input_schema   – JSON-Schema object describing the expected arguments
+"   name           - identifier Claude uses when it wants to call the tool
+"   description    - natural-language description shown to the model
+"   input_schema   - JSON-Schema object describing the expected arguments
 "
 " Built-in tools:
-"   python    – runs a Python one-liner with `python3 -c` and returns stdout.
-"   shell     – runs an arbitrary shell command and returns stdout + stderr
+"   python    - runs a Python one-liner with `python3 -c` and returns stdout.
+"   shell     - runs an arbitrary shell command and returns stdout + stderr
 "               + exit status.
-"   open      – opens a file/directory in a hidden Vim window and returns
+"   open      - opens a file/directory in a hidden Vim window and returns
 "               the buffer name (or ERROR if the path doesn't exist / is
 "               empty).
-"   new       – creates a new empty file on disk, opens it in Vim, and
+"   new       - creates a new empty file on disk, opens it in Vim, and
 "               returns the buffer name (or ERROR if the file already
 "               exists).
-"   open_web  – fetches a URL with `elinks -dump` and returns the buffer
+"   open_web  - fetches a URL with `elinks -dump` and returns the buffer
 "               name of the scratch window containing the rendered text.
-"   web_search– URL-encodes the query and delegates to open_web with a
+"   web_search- URL-encodes the query and delegates to open_web with a
 "               Google search URL.
 " ============================================================================
 
@@ -632,7 +632,7 @@
 " ============================================================================
 " Stream callback for ClaudeImplement. Simply accumulates all arriving text
 " deltas into the script-local s:implement_response string. No UI update is
-" done during streaming for implement — the result is only shown once the
+" done during streaming for implement - the result is only shown once the
 " full response has arrived.
 " ============================================================================
 
@@ -736,13 +736,13 @@
 " Includes the standard markdown syntax as a sub-syntax (@markdown group)
 " so that Claude's responses render with markdown highlighting.
 " Defines these additional regions/matches on top:
-"   claudeChatSystem        – the indented system-prompt block at the top
-"   claudeChatSystemKeyword – the "System prompt:" label itself
-"   claudeChatYou           – "You:" speaker label
-"   claudeChatClaude        – "Claude:" / "Claude...:" speaker label
-"   claudeChatToolUse       – "Tool use (...):" label
-"   claudeChatToolResult    – "Tool result (...):" label
-"   claudeChatCodeBlock     – fenced code blocks inside responses (no spell)
+"   claudeChatSystem        - the indented system-prompt block at the top
+"   claudeChatSystemKeyword - the "System prompt:" label itself
+"   claudeChatYou           - "You:" speaker label
+"   claudeChatClaude        - "Claude:" / "Claude...:" speaker label
+"   claudeChatToolUse       - "Tool use (...):" label
+"   claudeChatToolResult    - "Tool result (...):" label
+"   claudeChatCodeBlock     - fenced code blocks inside responses (no spell)
 " Also clears markdownCodeBlock to prevent indented lines from being treated
 " as code blocks by the markdown sub-syntax (which would over-match here).
 " ============================================================================
@@ -981,12 +981,12 @@
 "
 " The code block header (the text after the opening ```) is expected to
 " follow the convention:  <filetype> <buffername>[:<normal_command>]
-"   filetype       – used to set the scratch buffer's filetype in the diff
+"   filetype       - used to set the scratch buffer's filetype in the diff
 "                    view; if 'vimexec', the block is treated as Vim commands
 "                    rather than file content.
-"   buffername     – matched against open buffers with bufnr(); changes are
+"   buffername     - matched against open buffers with bufnr(); changes are
 "                    grouped by buffer number in all_changes.
-"   normal_command – optional Normal-mode command controlling where the
+"   normal_command - optional Normal-mode command controlling where the
 "                    content is inserted (defaults to 'Go<CR>' which appends
 "                    at end of file).
 "
@@ -1051,8 +1051,8 @@
 " ============================================================================
 " s:PrepareNextInput()
 " ============================================================================
-" Appends two lines to the chat buffer — a blank separator line and a fresh
-" "You: " prompt — then moves the cursor to the end of that line (G$).
+" Appends two lines to the chat buffer - a blank separator line and a fresh
+" "You: " prompt - then moves the cursor to the end of that line (G$).
 " Called after every complete response (and after cancellation) to leave the
 " chat buffer in a state where the user can immediately start typing their
 " next message.
@@ -1070,7 +1070,7 @@
 "  2. Splits the delta on newlines (keeping trailing empty strings with the
 "     keepempty flag so that a trailing newline produces a new line).
 "  3. Appends the first segment of the delta onto the current last line of
-"     the buffer (no newline inserted — this continues the current line).
+"     the buffer (no newline inserted - this continues the current line).
 "  4. Any additional segments (i.e. text after a newline in the delta) are
 "     appended as new indented lines.
 "  5. Moves the cursor to the bottom (G) so the user sees output scroll in
@@ -1139,9 +1139,9 @@
 " Iterates over every buffer slot (1 to bufnr('$')) and collects the content
 " of each existing, non-empty buffer into a list of dictionaries.
 " Each dictionary contains:
-"   'filename'  – the buffer name, or '[No Name]' if unnamed.
-"   'content'   – the full buffer text joined with newlines.
-"   'buffer_id' – the buffer number.
+"   'filename'  - the buffer name, or '[No Name]' if unnamed.
+"   'content'   - the full buffer text joined with newlines.
+"   'buffer_id' - the buffer number.
 " Buffers that do not exist or whose trimmed content is empty are skipped.
 " Returns the list of buffer dictionaries.
 " ============================================================================
@@ -1166,9 +1166,9 @@
 " Sends a prompt to the Ollama /api/generate endpoint asynchronously using
 " curl, with streaming enabled (stream: true).
 " Builds a JSON payload containing:
-"   'model'   – g:ai_model
-"   'prompt'  – the supplied prompt string
-"   'options' – num_ctx (g:ollama_num_ctx) and num_predict (g:ollama_num_predict)
+"   'model'   - g:ai_model
+"   'prompt'  - the supplied prompt string
+"   'options' - num_ctx (g:ollama_num_ctx) and num_predict (g:ollama_num_predict)
 " Writes the payload to a temp file and launches curl via:
 "   Neovim → jobstart(), wiring stdout/stderr/exit to the Nvim handler trio.
 "   Vim    → job_start(), wiring out_cb/err_cb/exit_cb to the Vim handler trio.

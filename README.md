@@ -196,7 +196,7 @@ let g:claude_batch_api = 0
 " input price; cache read tokens cost 0.1× (10%). 1-hour TTL (extended): cache
 " write tokens cost 2× base input price; still 0.1× for reads
 " NOTE: caching only activates when the cached prefix meets the model's
-" minimum token threshold (typically 1024–4096 tokens depending on model).
+" minimum token threshold (typically 1024-4096 tokens depending on model).
 " NOTE: The plugin sends: system prompt -> buffer contents -> message history.
 "       - The system prompt is very stable - it'll cache on the first call and
 "       hit every subsequent call in the session. This is always a win.

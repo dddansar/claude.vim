@@ -87,8 +87,8 @@ if !exists('g:ai_enable_tool_use')
   let g:ai_enable_tool_use = 1
 endif
 
-" Set max_tokens based on your intended output length: 1024–4096 is
-" recommended for typical tasks to balance cost and speed, while 8192–16384+
+" Set max_tokens based on your intended output length: 1024-4096 is
+" recommended for typical tasks to balance cost and speed, while 8192-16384+
 " is necessary for heavy tasks like long code generation or deep reasoning.
 " Maximum (New Models): Up to 64K for Sonnet 4.6, 128K for Opus 4.6.
 " Higher values reduces the frequency to tell Claude to continue if the
@@ -119,7 +119,7 @@ endif
 " (up to 85% faster) by reusing the system prompt and conversation history
 " across API calls. Only applies to Claude models (not Gemini/OpenAI/Ollama).
 " Note: caching only activates when the cached prefix meets the model's
-" minimum token threshold (typically 1024–4096 tokens depending on model).
+" minimum token threshold (typically 1024-4096 tokens depending on model).
 if !exists('g:claude_caching')
   let g:claude_caching = 0
 endif
@@ -136,21 +136,21 @@ endif
 
 " Effort level for adaptive thinking. Controls how deeply Claude reasons.
 " Supported values (not all levels are valid on every model):
-"   "low"   — fast, minimal thinking; good for simple/chat tasks
-"   "medium" — balanced speed, cost, and quality; Anthropic's recommended
+"   "low"   - fast, minimal thinking; good for simple/chat tasks
+"   "medium" - balanced speed, cost, and quality; Anthropic's recommended
 "              default for agentic/coding workflows
-"   "high"  — deep reasoning; the API default
-"   "xhigh" — between high and max
-"   "max"   — maximum reasoning depth
+"   "high"  - deep reasoning; the API default
+"   "xhigh" - between high and max
+"   "max"   - maximum reasoning depth
 " Passing an unsupported level for the active model returns a 400 error.
 if !exists('g:claude_thinking_effort')
   let g:claude_thinking_effort = 'high'
 endif
 
 " Controls whether thinking content is returned in the response.
-"   "summarized" — default; returns a condensed summary of Claude's reasoning.
+"   "summarized" - default; returns a condensed summary of Claude's reasoning.
 "                  You are billed for full thinking tokens, not summary tokens.
-"   "omitted"    — no thinking text returned.
+"   "omitted"    - no thinking text returned.
 if !exists('g:claude_thinking_display')
   let g:claude_thinking_display = 'summarized'
 endif
@@ -738,7 +738,7 @@ function! s:HandleStreamOutput(stream_callback, final_callback, channel, msg)
             endfor
             unlet s:openai_tool_calls
           endif
-          " Don't call final_callback yet — wait for [DONE]
+          " Don't call final_callback yet - wait for [DONE]
           continue
         elseif l:finish_reason ==# 'stop' || l:finish_reason ==# 'length'
           " final_callback will be called on [DONE]
@@ -773,7 +773,7 @@ function! s:HandleStreamOutput(stream_callback, final_callback, channel, msg)
             let s:current_tool_call.input .= l:response.delta.partial_json
           endif
         elseif l:response.delta.type ==# 'text_delta'
-          " Regular assistant text — stream it to the chat buffer.
+          " Regular assistant text - stream it to the chat buffer.
           call a:stream_callback(l:response.delta.text)
         elseif l:response.delta.type == 'thinking_delta'
           if exists('s:current_thinking_block')
@@ -1101,7 +1101,7 @@ function! s:ExecuteOpenWebTool(url)
   setlocal buftype=nofile
   setlocal bufhidden=hide
   setlocal noswapfile
-  " Claude Fix — Mark web/tool buffers as unlisted so they don't get re-sent:
+  " Claude Fix - Mark web/tool buffers as unlisted so they don't get re-sent:
   setlocal nobuflisted
 
   " execute ':r !elinks -dump ' . escape(shellescape(a:url), '%#!')
@@ -1479,7 +1479,7 @@ function! s:AddMessageToList(messages, message)
           \ }
       elseif g:ai_model =~# '^gemini'
         " Gemini tool result: role=user with functionResponse part
-        " We need the tool name — store it in tool_result during parsing
+        " We need the tool name - store it in tool_result during parsing
         let l:message = {
           \ 'role': 'user',
           \ 'parts': [{'functionResponse': {
@@ -1529,7 +1529,7 @@ endfunction
 function! s:InitToolResult(line, lnum)
   let l:match = matchlist(a:line, '^Tool result (\(.*\)):')
   if empty(l:match)
-    " Malformed Tool result line — return an empty-role sentinel so
+    " Malformed Tool result line - return an empty-role sentinel so
     " AddMessageToList silently skips it rather than crashing.
     return {'role': '', 'content': [], 'tool_use': {}, 'tool_result': {}}
   endif
@@ -1868,7 +1868,7 @@ function! s:SendChatMessage(prefix)
       let [l:messages, l:system_prompt, l:last_raw] = s:ParseChatBuffer()
     endif
 
-    " Claude Fix — Only send buffer contents on the *first* user message of an
+    " Claude Fix - Only send buffer contents on the *first* user message of an
     " interaction, not on every tool follow-up.
     " When caching is enabled, buffers are sorted by changedtick ascending
     " (least-recently-edited first) so edits to the active file only bust the
@@ -1960,9 +1960,9 @@ function! s:SendChatMessage(prefix)
 
       let l:batch_id = l:parsed.id
       call append('$', g:ai_model . ': ')
-      call append('$', '[Batch: waiting] ID: ' . l:batch_id . ' — polling every ' . g:claude_batch_poll_interval . 's...')
+      call append('$', '[Batch: waiting] ID: ' . l:batch_id . ' - polling every ' . g:claude_batch_poll_interval . 's...')
       normal! G
-      echom 'Batch submitted: ' . l:batch_id . ' — polling every ' . g:claude_batch_poll_interval . 's'
+      echom 'Batch submitted: ' . l:batch_id . ' - polling every ' . g:claude_batch_poll_interval . 's'
 
       let s:current_batch_timer = timer_start(g:claude_batch_poll_interval * 1000,
             \ function('s:ClaudeBatchPoll', [l:batch_id, l:custom_id]))
@@ -2194,7 +2194,7 @@ function! s:StreamingChatResponse(delta)
   call win_gotoid(l:chat_winid)
 
   " Only follow new output if the window was already showing the last line.
-  " If line('w$') < line('$') the user has scrolled up — leave their view
+  " If line('w$') < line('$') the user has scrolled up - leave their view
   " position alone so they can read earlier parts of the response.
   " Scrolling back to the bottom resumes auto-following automatically.
   let l:was_at_bottom = (line('w$') >= line('$') - 1)
@@ -2338,7 +2338,7 @@ function! s:ClaudeBatchPoll(batch_id, custom_id, timer_id)
   endtry
 
   if get(l:parsed, 'processing_status', '') !=# 'ended'
-    " Still processing — show status and reschedule
+    " Still processing - show status and reschedule
     let l:processing = get(get(l:parsed, 'request_counts', {}), 'processing', '?')
     let l:succeeded  = get(get(l:parsed, 'request_counts', {}), 'succeeded',  '?')
     echom printf('[Batch %s] Still processing... (%s processing, %s succeeded)',
@@ -2348,7 +2348,7 @@ function! s:ClaudeBatchPoll(batch_id, custom_id, timer_id)
     return
   endif
 
-  " Batch ended — retrieve results
+  " Batch ended - retrieve results
   let l:results_url = 'https://api.anthropic.com/v1/messages/batches/' . a:batch_id . '/results'
   let l:cmd2 = [
     \ 'curl', '-s',
@@ -2359,7 +2359,7 @@ function! s:ClaudeBatchPoll(batch_id, custom_id, timer_id)
 
   let l:results_raw = system(join(map(copy(l:cmd2), 'shellescape(v:val)'), ' '))
 
-  " Results are JSONL — one JSON object per line
+  " Results are JSONL - one JSON object per line
   let [l:chat_bufnr, l:chat_winid, l:current_winid] = s:GetOrCreateChatWindow()
   call win_gotoid(l:chat_winid)
 
