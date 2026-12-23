@@ -1302,17 +1302,17 @@ function! g:SetupClaudeChatSyntax()
   syntax match claudeChatYou /^You:/
 
   hi default   claudeChatClaude cterm=bold gui=bold ctermfg=16 guifg=black ctermbg=46  guibg=green1
-  syntax match claudeChatClaude /^[Cc]laude[a-zA-Z0-9._-]*:/
-  syntax match claudeChatClaude /^[Qq]wen[a-zA-Z0-9._:-]*\%(\s\)\@=/
-  syntax match claudeChatClaude /^[Gg]emini[a-zA-Z0-9._-]*:/
-  syntax match claudeChatClaude /^gpt-[a-zA-Z0-9._-]*:/
-  syntax match claudeChatClaude /^o[0-9][a-zA-Z0-9._-]*:/
+  syntax match claudeChatClaude /^[Cc]laude[a-zA-Z0-9._-]*:/ contains=@NoSpell
+  syntax match claudeChatClaude /^[Qq]wen[a-zA-Z0-9._:-]*\%(\s\)\@=/ contains=@NoSpell
+  syntax match claudeChatClaude /^[Gg]emini[a-zA-Z0-9._-]*:/ contains=@NoSpell
+  syntax match claudeChatClaude /^gpt-[a-zA-Z0-9._-]*:/ contains=@NoSpell
+  syntax match claudeChatClaude /^o[0-9][a-zA-Z0-9._-]*:/ contains=@NoSpell
 
   hi default link claudeChatToolResult Structure
-  syntax match claudeChatToolResult /^Tool result.*:/
+  syntax match claudeChatToolResult /^Tool result.*:/ contains=@NoSpell
 
   hi default link claudeChatToolUse Structure
-  syntax match claudeChatToolUse /^Tool use.*:/ nextgroup=claudeChatKeywords skipwhite
+  syntax match claudeChatToolUse /^Tool use.*:/ nextgroup=claudeChatKeywords skipwhite contains=@NoSpell
 
   hi default link claudeChatKeywords Keyword
   syntax keyword claudeChatKeywords web_search open_web open shell new python
@@ -1337,7 +1337,7 @@ function! g:SetupClaudeChatSyntax()
   hi default link claudeChatTitles2 Label
   hi default link claudeChatTitles3 Delimiter
   syntax match claudeChatTitles0 "^\s*# .*"
-  syntax match claudeChatTitles0 "\%([Cc]laude[a-zA-Z0-9._-]*:\s\)\@<=# .*" contains=@NoSpell
+  syntax match claudeChatTitles0 "\%([Cc]laude[a-zA-Z0-9._-]*:\s\)\@<=# .*" contains=@NoSpell contains=@NoSpell
   syntax match claudeChatTitles1 "^\s*## .*"
   syntax match claudeChatTitles2 "^\s*### .*"
   syntax match claudeChatTitles3 "^\s*#### .*"
